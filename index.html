@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esmague os Estagiários (e a Maria)</title>
+<style>
+:root{--bg:#0b1a12;--bg2:#12261b;--red:#c8102e;--green:#1f8a4c;--gold:#f2c14e;--ink:#f4efe2;--mute:#9db3a5;--panel:#10201a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1a3a28,var(--bg) 70%);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+#lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:26px;display:flex;justify-content:space-around;z-index:5;border-top:2px solid #222;pointer-events:none}
+#lights i{width:12px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:6px;animation:bl 1.4s infinite}
+@keyframes bl{0%,100%{opacity:1;filter:drop-shadow(0 0 6px currentColor)}50%{opacity:.25;filter:none}}
+#app{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:44px 14px 24px}
+h1{margin:0 0 4px;text-align:center;font-family:"Courier New",monospace;font-size:clamp(20px,4.6vw,38px);color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.5),3px 3px 0 var(--red);letter-spacing:1px}
+.sub{text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px;font-family:"Courier New",monospace}
+.hud{max-width:600px;margin:0 auto 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat{background:var(--panel);border:2px solid var(--green);border-radius:8px;padding:6px 8px;text-align:center}
+.stat b{display:block;font-family:"Courier New",monospace;font-size:clamp(18px,4vw,28px);color:var(--gold)}
+.stat span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:1px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+button,select{font:inherit;cursor:pointer}
+.btn{background:var(--red);color:#fff;border:2px solid var(--gold);border-radius:6px;padding:8px 14px;font-weight:bold;letter-spacing:.5px}
+.btn.g{background:var(--green)}.btn.d{background:#2a3a33;border-color:var(--mute)}
+.btn:hover{filter:brightness(1.15)}
+.main{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+@media(max-width:760px){.main{grid-template-columns:1fr}}
+#board{width:100%;max-width:600px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;background:var(--bg2);border:4px solid var(--gold);border-radius:12px;box-shadow:0 0 0 4px var(--red),0 0 30px rgba(200,16,46,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.hole{position:relative;aspect-ratio:1;overflow:hidden;border-radius:10px;background:radial-gradient(circle at 50% 85%,#000 0,#07120c 55%,#16291f);border:2px solid #264a35;cursor:crosshair}
+.base{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:3;background:repeating-linear-gradient(90deg,#6b2a22 0 18px,#5a221b 18px 20px);border-top:4px solid #cfd8d3;display:flex;align-items:center;justify-content:center;font-family:"Courier New",monospace;font-size:clamp(10px,2vw,14px);color:var(--gold);font-weight:bold}
+.mole{position:absolute;inset:4% 8% 4% 8%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transform:translateY(115%);transition:transform .16s ease-out}
+.mole.up{transform:translateY(0)}.mole.hit{transform:translateY(40%);filter:brightness(1.6) saturate(.4);transition:transform .1s}
+.avw{position:relative;width:50%;aspect-ratio:1;margin-bottom:6%}
+.av{width:100%;height:100%;border-radius:50%;border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:clamp(14px,3.5vw,28px);color:#fff;background-size:cover;background-position:center}
+.gold .av{border-color:var(--gold);box-shadow:0 0 18px 4px var(--gold)}
+.hat{position:absolute;top:-34%;left:-8%;width:84%;height:62%;transform:rotate(-8deg);z-index:4;pointer-events:none}
+.tag{font-size:clamp(8px,1.6vw,11px);line-height:1.1;text-align:center;background:rgba(0,0,0,.75);border:1px solid var(--gold);color:var(--ink);border-radius:4px;padding:2px 4px;width:100%;overflow-wrap:anywhere}
+.fl{position:absolute;z-index:9;pointer-events:none;font-family:"Courier New",monospace;font-weight:bold;font-size:22px;animation:fl .9s forwards;text-shadow:2px 2px 0 #000;white-space:nowrap}
+@keyframes fl{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-60px)}}
+.side{width:100%;max-width:600px;text-align:center;background:var(--panel);border:2px solid var(--green);border-radius:8px;padding:10px}
+.side h3{margin:0 0 6px;color:var(--gold);font-family:"Courier New",monospace;font-size:15px}
+.side ol{margin:0;padding:0;list-style-position:inside;font-size:14px}.side li{padding:2px 0}.side li b{color:var(--gold)}
+.legend{font-size:12px;color:var(--mute);margin-top:10px;line-height:1.5}
+.shake{animation:sh .4s}
+@keyframes sh{0%,100%{transform:translate(0)}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-6px,2px)}80%{transform:translate(5px,-2px)}}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.box{background:var(--panel);border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 4px var(--red);padding:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;text-align:center}
+.box h2{margin:0 0 8px;color:var(--gold);font-family:"Courier New",monospace}
+.box p{color:var(--mute);font-size:14px;line-height:1.5;margin:6px 0}
+.big{font-family:"Courier New",monospace;font-size:44px;color:var(--gold)}
+.drop{border:2px dashed var(--gold);border-radius:10px;padding:16px;margin:10px 0;color:var(--mute);font-size:14px}
+.drop.over{background:rgba(242,193,78,.12)}
+.row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #1d3a2a;text-align:center}
+.row .av{width:38px;height:38px;flex:none;font-size:13px;border-width:2px}
+.row span{flex:1;font-size:13px;text-align:center}
+.row select{background:#0b1a12;color:var(--ink);border:1px solid var(--green);border-radius:4px;padding:3px;font-size:12px}
+.x{background:none;border:1px solid var(--red);color:#ff8a9a;border-radius:4px;padding:2px 7px}
+.opt{display:inline-flex;gap:6px;align-items:center;margin:6px 8px;font-size:14px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="lights"></div>
+<div id="app">
+  <h1>Esmague os Estagiários (e a Maria)</h1>
+  <div class="hud">
+    <div class="stat"><b id="sc">0</b><span>Pontos</span></div>
+    <div class="stat"><b id="tm">45</b><span>Tempo</span></div>
+    <div class="stat"><b id="cb">x1</b><span>Combo</span></div>
+    <div class="stat"><b id="hs">0</b><span>Recorde</span></div>
+  </div>
+  <div class="bar">
+    <button class="btn g" id="bStart">Iniciar partida</button>
+    <button class="btn d" id="bSquad">Fotos da Squad</button>
+    <button class="btn d" id="bMute">Som: ligado</button>
+  </div>
+  <div class="main">
+    <div id="board"></div>
+    <div class="side">
+      <h3>RANKING DA RODADA</h3>
+      <ol id="rank"></ol>
+      <div class="legend">Estagiários: +100 x combo e +1s<br>Deploy Dourado: +300 e +2s<br>Só a Maria tira pontos: -150 e zera o combo</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov on" id="ovMain"><div class="box">
+  <h2 id="ovT">Esmague os Estagiários (e a Maria)</h2>
+  <div class="big" id="ovBig" style="display:none"></div>
+  <p id="ovP">Clique nos estagiários que surgirem nas chaminés dos servidores: cada acerto dá pontos e um pouco de tempo. Cuidado: só se bater na Maria você perde pontos.</p>
+  <div><label class="opt"><input type="radio" name="dur" value="45" checked> 45 segundos</label><label class="opt"><input type="radio" name="dur" value="60"> 60 segundos</label></div>
+  <p id="phCount"></p>
+  <button class="btn d" id="bPhotos">Adicionar fotos da squad</button> <button class="btn" id="bGo">Jogar</button>
+</div></div>
+
+<div class="ov" id="ovSquad"><div class="box">
+  <h2>Fotos da Squad</h2>
+  <div class="drop" id="drop">Arraste imagens aqui ou <button class="btn d" id="bPick">escolher arquivos</button><br>O nome do arquivo (ex: kristian.jpg) associa a foto ao membro. Sem correspondência, cria um novo membro.<input type="file" id="file" accept="image/*" multiple hidden></div>
+  <div id="list"></div>
+  <div class="bar" style="margin-top:12px">
+    <button class="btn d" id="bClr">Limpar ranking</button>
+    <button class="btn d" id="bReset">Resetar tudo</button>
+    <button class="btn" id="bClose">Fechar</button>
+  </div>
+</div></div>
+
+<script>
+(function(){
+var NAMES=["Kristian Kirschner Pinto","Elisa de Fatima Ranikelly Sousa Araujo","Alison da Costa Silva","Matheus Henrique de Lima Mendonca","Kaleu Victor de Lima Bezerra","Jose Matheus Nogueira Luciano","Pedro Henrique Piccoli Franceschi","Ingridy Abrantes de Matos","Maria Alyce Barreto Bezerra","Abdon Wener Medeiros De Queiroga","Gabriel Amaral de Carvalho","Pedro Colavite Conilho","Felipe Rafael Ferreira Silva","Gustavo Silva Daniel","Andressa Evilin Gomes da Silva","Erick Gabriel de Morais Carvalho"];
+var ROLES={bug:"Bug em Prod",gold:"Deploy Dourado",daily:"Daily Surpresa"};
+var KEY="esm_natal_v1",$=function(i){return document.getElementById(i)};
+var members=[],scores=[],uid=100;
+function defaults(){return NAMES.map(function(n,i){return{id:"m"+i,name:n,role:n.indexOf("Maria Alyce")===0?"daily":"bug",photo:""}})}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&d.members&&d.members.length){members=d.members;scores=d.scores||[];return}}catch(e){}members=defaults();scores=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({members:members,scores:scores}))}catch(e){$("drop").insertAdjacentHTML("beforeend","<br>Aviso: não foi possível salvar (armazenamento cheio).")}}
+load();
+
+/* luzes */
+var cols=["#c8102e","#f2c14e","#1f8a4c","#4aa3ff"],L=$("lights");
+for(var i=0;i<34;i++){var b=document.createElement("i");b.style.background=cols[i%4];b.style.color=cols[i%4];b.style.animationDelay=(i%4)*.35+"s";L.appendChild(b)}
+
+/* neve */
+var cv=$("snow"),cx=cv.getContext("2d"),fl=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+for(i=0;i<90;i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.4+Math.random()*1.2,p:Math.random()*6});
+(function sn(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle="rgba(255,255,255,.85)";fl.forEach(function(f){f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.5;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});requestAnimationFrame(sn)})();
+
+/* som */
+var ac=null,muted=false;
+function tone(f,d,t,v,s,delay){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+(delay||0);o.type=t||"square";o.frequency.setValueAtTime(f,t0);if(s)o.frequency.exponentialRampToValueAtTime(s,t0+d);g.gain.setValueAtTime(v||.08,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(ac.destination);o.start(t0);o.stop(t0+d)}catch(e){}}
+var SFX={hit:function(){tone(520,.1,"square",.08,880)},gold:function(){[784,988,1318].forEach(function(f,i){tone(f,.14,"triangle",.1,0,i*.07)})},bad:function(){tone(200,.35,"sawtooth",.1,70)},start:function(){[392,523,659].forEach(function(f,i){tone(f,.15,"square",.07,0,i*.1)})},end:function(){[659,523,392,262].forEach(function(f,i){tone(f,.22,"triangle",.1,0,i*.15)})},combo:function(){tone(900,.12,"sine",.08,1400)}};
+$("bMute").onclick=function(){muted=!muted;this.textContent="Som: "+(muted?"desligado":"ligado")};
+
+/* avatar */
+var HAT='<svg class="hat" viewBox="0 0 100 70"><path d="M8 58 C20 20 50 2 82 6 C70 18 74 38 94 58 Z" fill="#c8102e"/><path d="M8 58 C30 50 70 50 94 58" stroke="#a00c24" stroke-width="2" fill="none"/><rect x="2" y="54" width="98" height="14" rx="7" fill="#fff"/><circle cx="84" cy="8" r="9" fill="#fff"/></svg>';
+function ini(n){var p=n.trim().split(/\s+/);return(p[0][0]+(p.length>1?p[p.length-1][0]:"")).toUpperCase()}
+function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
+function avatar(m,hat){var st=m.photo?'background-image:url('+m.photo+')':'background:hsl('+hue(m.name)+',45%,35%)';return'<div class="avw"><div class="av" style="'+st+'">'+(m.photo?"":ini(m.name))+'</div>'+(hat?HAT:"")+'</div>'}
+function first(n){return n.split(" ")[0]}
+
+/* tabuleiro */
+var board=$("board"),holes=[];
+for(i=0;i<9;i++){(function(i){var el=document.createElement("div");el.className="hole";el.innerHTML='<div class="mole"></div>';board.appendChild(el);var h={el:el,mole:el.firstChild,busy:false,hit:false,m:null,t:null};holes.push(h);el.addEventListener("pointerdown",function(e){e.preventDefault();whack(h,e)})})(i)}
+
+/* jogo */
+var S={on:false,score:0,time:45,combo:0,dur:45,start:0,tick:null,sp:null,best:0};
+function hud(){$("sc").textContent=S.score;$("tm").textContent=Math.max(0,Math.ceil(S.time));$("cb").textContent="x"+mult();$("hs").textContent=S.best}
+function mult(){return Math.min(1+Math.floor(S.combo/3),5)}
+function pick(){var r=Math.random(),g=members.filter(function(m){return m.role==="gold"}),d=members.filter(function(m){return m.role==="daily"}),b=members.filter(function(m){return m.role==="bug"}),a;
+if(r<.12&&g.length)a=g;else if(r<.32&&d.length)a=d;else a=b.length?b:members;return a[Math.floor(Math.random()*a.length)]}
+function spawn(){if(!S.on)return;var free=holes.filter(function(h){return!h.busy});
+if(free.length){var h=free[Math.floor(Math.random()*free.length)],m=pick(),el=(Date.now()-S.start)/1000;
+h.busy=true;h.hit=false;h.m=m;h.mole.className="mole"+(m.role==="gold"?" gold":"");h.mole.innerHTML=avatar(m,true)+'<div class="tag">'+first(m.name)+'</div>';
+void h.mole.offsetWidth;h.mole.classList.add("up");
+h.t=setTimeout(function(){hide(h)},Math.max(520,1150-el*9)*(.8+Math.random()*.4))}
+S.sp=setTimeout(spawn,Math.max(300,820-(Date.now()-S.start)/1000*8))}
+function hide(h){clearTimeout(h.t);h.mole.classList.remove("up");setTimeout(function(){h.busy=false;h.mole.className="mole"},220)}
+function float(h,txt,color,e){var r=board.getBoundingClientRect(),f=document.createElement("div");f.className="fl";f.textContent=txt;f.style.color=color;f.style.left=(e.clientX-r.left)+"px";f.style.top=(e.clientY-r.top-20)+"px";board.appendChild(f);setTimeout(function(){f.remove()},900)}
+function whack(h,e){if(!S.on||!h.busy||h.hit)return;h.hit=true;var m=h.m,old=mult();clearTimeout(h.t);h.mole.classList.add("hit");
+if(m.role==="daily"){S.score=Math.max(0,S.score-150);S.combo=0;SFX.bad();float(h,"-150","#ff5a6e",e);$("app").classList.remove("shake");void $("app").offsetWidth;$("app").classList.add("shake")}
+else if(m.role==="gold"){S.combo++;S.score+=300;S.time+=2;SFX.gold();float(h,"+300  +2s","#f2c14e",e)}
+else{S.combo++;var p=100*mult();S.score+=p;S.time+=1;SFX.hit();float(h,"+"+p+"  +1s","#7dffa8",e)}
+if(m.role!=="daily"&&mult()>old){SFX.combo();setTimeout(function(){float(h,"COMBO x"+mult(),"#ffffff",{clientX:e.clientX,clientY:e.clientY-26})},120)}
+setTimeout(function(){hide(h)},140);hud()}
+function begin(){var v=document.querySelector("input[name=dur]:checked").value;S.dur=+v;S.time=S.dur;S.score=0;S.combo=0;S.on=true;S.start=Date.now();var last=Date.now();
+holes.forEach(function(h){clearTimeout(h.t);h.busy=false;h.mole.className="mole"});$("ovMain").classList.remove("on");SFX.start();hud();
+clearInterval(S.tick);S.tick=setInterval(function(){var n=Date.now();S.time-=(n-last)/1000;last=n;hud();if(S.time<=0)finish()},100);clearTimeout(S.sp);S.sp=setTimeout(spawn,500)}
+function finish(){S.on=false;clearInterval(S.tick);clearTimeout(S.sp);S.time=0;holes.forEach(hide);SFX.end();
+scores.push({n:"Partida "+(scores.length+1),s:S.score,d:S.dur});scores.sort(function(a,b){return b.s-a.s});scores=scores.slice(0,10);
+var rec=scores[0].s;S.best=rec;save();rank();hud();
+$("ovT").textContent="Fim da partida";$("ovBig").style.display="block";$("ovBig").textContent=S.score+" pts";
+$("ovP").textContent=S.score>=rec&&S.score>0?"Novo recorde da rodada. Deploy concluído com sucesso.":"Build finalizado. Tente de novo para subir no ranking.";$("bGo").textContent="Jogar novamente";$("ovMain").classList.add("on")}
+function rank(){var o=$("rank");o.innerHTML="";if(!scores.length){o.innerHTML='<li style="list-style:none;color:#9db3a5">Nenhuma partida ainda.</li>';return}
+scores.forEach(function(s){var li=document.createElement("li");li.innerHTML=s.n+" - <b>"+s.s+"</b> ("+s.d+"s)";o.appendChild(li)})}
+$("bStart").onclick=$("bGo").onclick=begin;
+$("bStart").onclick=function(){if(S.on)return;$("ovMain").classList.add("on")};
+
+/* squad */
+function renderList(){var l=$("list");l.innerHTML="";members.forEach(function(m){var r=document.createElement("div");r.className="row";
+r.innerHTML='<div class="av" style="'+(m.photo?"background-image:url("+m.photo+")":"background:hsl("+hue(m.name)+",45%,35%)")+'">'+(m.photo?"":ini(m.name))+'</div><span></span>';
+r.querySelector("span").textContent=m.name;
+var s=document.createElement("select");Object.keys(ROLES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=ROLES[k];if(m.role===k)o.selected=true;s.appendChild(o)});
+s.onchange=function(){m.role=s.value;save()};r.appendChild(s);
+var x=document.createElement("button");x.className="x";x.textContent="Remover";x.onclick=function(){if(members.length<=2)return;members=members.filter(function(q){return q!==m});save();renderList()};r.appendChild(x);l.appendChild(r)});updCount()}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+var STOP=["de","da","do","dos","das"];
+function match(fn){var t=norm(fn).split(" "),best=null,bs=0;members.forEach(function(m){var mt=norm(m.name).split(" ").filter(function(x){return x.length>=3&&STOP.indexOf(x)<0}),sc=0;
+mt.forEach(function(x,i){if(t.indexOf(x)>=0)sc+=i===0?1.5:1});if((t.indexOf(mt[0])>=0||sc>=2)&&sc>bs){bs=sc;best=m}});return best}
+function shrink(file,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),z=200;c.width=c.height=z;var q=Math.min(im.width,im.height),g=c.getContext("2d");g.drawImage(im,(im.width-q)/2,(im.height-q)/2,q,q,0,0,z,z);cb(c.toDataURL("image/jpeg",.82))};im.onerror=function(){cb(null)};im.src=fr.result};fr.onerror=function(){cb(null)};fr.readAsDataURL(file)}
+function files(fs){Array.prototype.slice.call(fs).filter(function(f){return/^image\//.test(f.type)}).forEach(function(f){shrink(f,function(d){if(!d)return;var base=f.name.replace(/\.[^.]+$/,""),m=match(base);
+if(m)m.photo=d;else{var nm=norm(base).split(" ").map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(" ")||"Novo membro";members.push({id:"n"+(uid++),name:nm,role:"bug",photo:d})}
+save();renderList()})})}
+var dz=$("drop");["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+dz.addEventListener("drop",function(e){files(e.dataTransfer.files)});
+$("bPick").onclick=function(){$("file").click()};$("file").onchange=function(){files(this.files);this.value=""};
+$("bSquad").onclick=function(){if(S.on)return;renderList();$("ovSquad").classList.add("on")};
+$("bClose").onclick=function(){$("ovSquad").classList.remove("on")};
+function updCount(){var n=members.filter(function(m){return m.photo}).length;$("phCount").textContent=n+" de "+members.length+" membros com foto."}
+$("bPhotos").onclick=function(){renderList();$("ovSquad").classList.add("on")};
+$("bClr").onclick=function(){scores=[];S.best=0;save();rank();hud()};
+$("bReset").onclick=function(){if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="Confirmar reset";var b=this;setTimeout(function(){b.dataset.arm="";b.textContent="Resetar tudo"},3000);return}
+this.dataset.arm="";this.textContent="Resetar tudo";members=defaults();scores=[];S.best=0;try{localStorage.removeItem(KEY)}catch(e){}rank();hud();renderList()};
+
+S.best=scores.length?Math.max.apply(null,scores.map(function(s){return s.s})):0;rank();hud();updCount();
+})();
+</script>
+</body>
+</html>
